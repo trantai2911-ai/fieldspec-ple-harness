@@ -1,0 +1,15 @@
+name: fieldspec-pv
+model_api: google-cloud/gemini-4-neon
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  MAX_OUTPUT_TOKENS: "32000"
+  COMPACT_AT_TOKENS: "150000"
+  REASONING_EFFORT: "high"
+  EFFORT_PLAN: "high"
+  EFFORT_WORK: "high"
+  EFFORT_VERIFY: "high"
+  EFFORT_REPAIR: "medium"
+  MAX_VERIFY_ROUNDS: "2"
